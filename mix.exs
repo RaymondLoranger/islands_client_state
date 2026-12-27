@@ -4,15 +4,23 @@ defmodule Islands.Client.State.MixProject do
   def project do
     [
       app: :islands_client_state,
-      version: "0.1.28",
-      elixir: "~> 1.11",
+      version: "0.1.29",
+      elixir: "~> 1.18",
       start_permanent: Mix.env() == :prod,
       name: "Islands Client State",
       source_url: source_url(),
       description: description(),
       package: package(),
       deps: deps(),
+      docs: docs(),
       dialyzer: [plt_add_apps: [:islands_engine]]
+    ]
+  end
+
+  defp docs do
+    [
+      main: "readme",
+      extras: ["README.md"]
     ]
   end
 
@@ -22,7 +30,7 @@ defmodule Islands.Client.State.MixProject do
 
   defp description do
     """
-    Creates a client state struct for the Game of Islands.
+    Defines the client state struct for the Game of Islands.
     """
   end
 
@@ -38,6 +46,7 @@ defmodule Islands.Client.State.MixProject do
   # Run "mix help compile.app" to learn about applications.
   def application do
     [
+      # App `:islands_engine` must run on node `:islands_engine@<hostname>`.
       included_applications: [:islands_engine],
       extra_applications: [:logger]
     ]
@@ -47,7 +56,8 @@ defmodule Islands.Client.State.MixProject do
   defp deps do
     [
       {:dialyxir, "~> 1.0", only: :dev, runtime: false},
-      {:ex_doc, "~> 0.22", only: :dev, runtime: false},
+      {:ex_doc, "~> 0.40", only: :dev, runtime: false},
+      {:islands_client_island_type, "~> 0.1"},
       {:islands_engine, "~> 0.2"},
       {:islands_player, "~> 0.1"},
       {:islands_player_id, "~> 0.1"},
